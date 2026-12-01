@@ -4,7 +4,7 @@ Every change is versioned. Previous versions stay in git history; each entry nam
 
 ## v8 · 2026-11-30
 - Roles corrected everywhere (EN + ES, home and about): Catalina = Operations, Solutions & Customer Success; Khalil = Sales & Strategy.
-- Khalil photo: teal background to match Catalina's.
+- Khalil photo: teal background to match Catalina's, with full shoulders and clean edges; halftone regenerated from the same cutout.
 - Copy cut ~49% on home (1,151 to 591 words): sections are now headline-only, shorter steps, one-line team bios, 3 testimonials, services panel shows 4 chips + CTA, trust and tools sections reduced to headline + visual.
 - About: shorter hero and vision, Catalina's long bio folded under "Read more", Khalil's bio in 2 short paragraphs.
 - Previous version: commit `0c2f573` (v7).
