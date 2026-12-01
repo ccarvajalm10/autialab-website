@@ -273,3 +273,10 @@ form details.opt label{display:block;padding:0 22px;margin-top:6px}
   .sticky-cta.hide{transform:translateY(110%)}
   footer{padding-bottom:84px}
 }
+
+/* v8 */
+details.more{margin-top:6px}
+details.more summary{cursor:pointer;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--org);text-underline-offset:5px;text-decoration-thickness:2px;list-style:none;margin-bottom:12px}
+details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary{display:none}
+details.more p{margin:0 0 18px}

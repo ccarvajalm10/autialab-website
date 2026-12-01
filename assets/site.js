@@ -53,7 +53,7 @@ $$('.yr').forEach(s => s.textContent = new Date().getFullYear());
 const tw = $('#testimonials');
 if (tw) {
   if (!TESTIMONIALS.length) tw.remove();
-  else { const box = tw.querySelector('.msgs'); const SHOW = [4, 2, 3, 5].filter(i => TESTIMONIALS[i]).map(i => TESTIMONIALS[i]); const draw = l => box.innerHTML = SHOW.map((t, i) => `<div class="msg"><span class="av" aria-hidden="true"></span><blockquote>${esc(t[l] || t.en)}</blockquote></div>`).join(''); draw(root.lang); window.onAutiaLang(draw); }
+  else { const box = tw.querySelector('.msgs'); const SHOW = [4, 2, 5].filter(i => TESTIMONIALS[i]).map(i => TESTIMONIALS[i]); const draw = l => box.innerHTML = SHOW.map((t, i) => `<div class="msg"><span class="av" aria-hidden="true"></span><blockquote>${esc(t[l] || t.en)}</blockquote></div>`).join(''); draw(root.lang); window.onAutiaLang(draw); }
 }
 
 /* ---------- portrait swap (photo <-> halftone) ---------- */
@@ -75,7 +75,7 @@ if (tabs) {
   const draw = () => { const l = root.lang;
     tabs.innerHTML = SVC.map((s, i) => `<button role="tab" id="tab${i}" aria-controls="pane" aria-selected="${i === cur}" tabindex="${i === cur ? 0 : -1}">${esc(s.n[l])}</button>`).join('');
     const s = SVC[cur]; pane.setAttribute('aria-labelledby', 'tab' + cur);
-    pane.innerHTML = `<h3>${esc(s.n[l])}</h3><p>${esc(s.d[l])}</p><div class="chips">${s.i[l].map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div><div class="mini">${s.f[l].map(x => `<span>${esc(x)}</span>`).join('<i>→</i>')}</div><a class="btn pri" href="${BOOK_URL || '#contact'}"${BOOK_URL ? ' target="_blank" rel="noopener"' : ''}>${l === 'es' ? 'Agenda una llamada' : 'Book a call'}</a>`; };
+    pane.innerHTML = `<h3>${esc(s.n[l])}</h3><div class="chips">${s.i[l].slice(0, 4).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div><a class="btn pri" href="${BOOK_URL || '#contact'}"${BOOK_URL ? ' target="_blank" rel="noopener"' : ''}>${l === 'es' ? 'Agenda una llamada' : 'Book a call'}</a>`; };
   tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = [...tabs.children].indexOf(b); draw(); tabs.children[cur].focus(); } });
   tabs.addEventListener('keydown', e => { const n = SVC.length; let j = cur; if (['ArrowDown','ArrowRight'].includes(e.key)) j = (cur + 1) % n; else if (['ArrowUp','ArrowLeft'].includes(e.key)) j = (cur - 1 + n) % n; else return; e.preventDefault(); cur = j; draw(); tabs.children[cur].focus(); });
   draw(); window.onAutiaLang(draw);
